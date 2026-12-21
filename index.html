@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A beginner-friendly, simulated MLOps dashboard demo." />
+  <title>ModelOps Lab — MLOps Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="ModelOps Lab home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>modelops<span class="brand-light">lab</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="workspace-switcher" type="button">
+        <span class="workspace-avatar">N</span>
+        <span class="workspace-copy"><strong>novalabs</strong><small>Personal workspace</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+
+      <div class="nav-label">PLATFORM</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview <span class="nav-shortcut">01</span></button>
+        <button class="nav-item" data-view="models"><span class="nav-icon">◇</span> Model registry <span class="nav-shortcut">02</span></button>
+        <button class="nav-item" data-view="deployments"><span class="nav-icon">⇧</span> Deployments <span class="nav-shortcut">03</span></button>
+        <button class="nav-item" data-view="experiments"><span class="nav-icon">⌁</span> Experiments <span class="nav-shortcut">04</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="learn-card">
+          <div class="learn-icon">✳</div>
+          <strong>Learning mode</strong>
+          <p>This dashboard uses sample data. No cloud resources are connected.</p>
+          <span class="learn-tag"><i></i> SAFE TO EXPLORE</span>
+        </div>
+        <button class="profile-button" type="button">
+          <span class="profile-avatar">SK</span>
+          <span><strong>Starter account</strong><small>Free workspace</small></span>
+          <span class="profile-dots">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="demo-pill"><i></i> DEMO ENVIRONMENT</span>
+          <button class="icon-button" type="button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+          <span class="topbar-avatar">SK</span>
+        </div>
+      </header>
+
+      <section class="view-panel active" id="view-overview">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">MONDAY, 21 DECEMBER 2026 <span>·</span> YOUR WORKSPACE</div>
+            <h1>Good evening, builder <span class="wave">✳</span></h1>
+            <p class="page-subtitle">Here’s what’s happening across your machine learning lifecycle.</p>
+          </div>
+          <button class="primary-button" id="deploy-button" type="button"><span>＋</span> Deploy a model</button>
+        </div>
+
+        <div class="notice-banner">
+          <div class="notice-symbol">i</div>
+          <div><strong>You’re exploring a simulation.</strong><span>Metrics, deployments, and predictions on this page are mock data running in your browser—not real AWS or ML services.</span></div>
+          <button type="button" class="notice-close" aria-label="Dismiss notice">×</button>
+        </div>
+
+        <div class="section-heading"><div><h2>Platform health</h2><p>A quick look at your model operations.</p></div><span class="updated-label"><i></i> Updated just now</span></div>
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-top"><span>Registered models</span><span class="metric-icon purple">◇</span></div>
+            <div class="metric-value">08</div><div class="metric-foot"><span class="trend-up">↗ 2</span> <span>this month</span></div>
+            <div class="metric-spark spark-purple"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Active deployments</span><span class="metric-icon mint">⇧</span></div>
+            <div class="metric-value">03</div><div class="metric-foot"><span class="status-live"><i></i> All systems operational</span></div>
+            <div class="metric-spark spark-mint"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Inference requests</span><span class="metric-icon blue">⌁</span></div>
+            <div class="metric-value">24.8k</div><div class="metric-foot"><span class="trend-up">↗ 12.4%</span> <span>vs last week</span></div>
+            <div class="metric-spark spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Average latency</span><span class="metric-icon amber">◷</span></div>
+            <div class="metric-value">82<span class="metric-unit">ms</span></div><div class="metric-foot"><span class="trend-down">↘ 8ms</span> <span>improvement</span></div>
+            <div class="metric-spark spark-amber"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel traffic-panel">
+            <div class="panel-heading"><div><h3>Inference traffic</h3><p>Requests served by your models</p></div><button class="range-select" type="button">Last 7 days <span>⌄</span></button></div>
+            <div class="chart-legend"><span><i class="legend-dot violet"></i> Requests</span><span><i class="legend-dot pale"></i> Successful</span><strong>24,820 <small>total requests</small></strong></div>
+            <div class="chart-area">
+              <div class="y-labels"><span>8k</span><span>6k</span><span>4k</span><span>2k</span><span>0</span></div>
+              <div class="chart-main">
+                <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
+                <svg class="traffic-chart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Illustrative line chart of inference requests over seven days">
+                  <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9078f5" stop-opacity=".22"/><stop offset="100%" stop-color="#9078f5" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 150 C35 142 42 120 80 128 S125 116 160 112 S205 124 240 98 S280 85 320 100 S360 72 400 82 S440 65 480 70 S520 42 560 55 S610 34 650 40 S680 22 700 26 L700 190 L0 190Z" fill="url(#areaFill)"/>
+                  <path d="M0 150 C35 142 42 120 80 128 S125 116 160 112 S205 124 240 98 S280 85 320 100 S360 72 400 82 S440 65 480 70 S520 42 560 55 S610 34 650 40 S680 22 700 26" fill="none" stroke="#927cf3" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M0 162 C35 155 42 140 80 147 S125 136 160 132 S205 142 240 120 S280 109 320 119 S360 92 400 101 S440 87 480 92 S520 68 560 78 S610 61 650 66 S680 51 700 55" fill="none" stroke="#c6bdfa" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+                  <circle cx="560" cy="55" r="5" fill="#fff" stroke="#927cf3" stroke-width="3"/>
+                </svg>
+                <div class="x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel deployment-panel">
+            <div class="panel-heading"><div><h3>Recent deployments</h3><p>Your latest model releases</p></div><button class="text-button" data-go="deployments" type="button">View all ↗</button></div>
+            <div class="deployment-list">
+              <div class="deployment-row"><span class="deployment-symbol purple-bg">✳</span><div class="deployment-info"><strong>churn-predictor-v2</strong><small>Production · us-east-1</small></div><span class="state-chip healthy"><i></i> Healthy</span></div>
+              <div class="deployment-row"><span class="deployment-symbol blue-bg">⌁</span><div class="deployment-info"><strong>sentiment-api-v1</strong><small>Staging · ap-south-1</small></div><span class="state-chip healthy"><i></i> Healthy</span></div>
+              <div class="deployment-row"><span class="deployment-symbol amber-bg">◇</span><div class="deployment-info"><strong>fraud-detector-v3</strong><small>Production · eu-west-1</small></div><span class="state-chip warning"><i></i> Monitoring</span></div>
+            </div>
+            <div class="deployment-footer"><span>All data is illustrative</span><span class="tiny-pulse"></span></div>
+          </article>
+        </div>
+
+        <div class="section-heading lower-heading"><div><h2>Try a model</h2><p>Send sample text to a fake sentiment endpoint running in your browser.</p></div><span class="local-tag">LOCAL SIMULATION</span></div>
+        <article class="panel playground-panel">
+          <div class="playground-copy"><div class="model-label"><span class="model-glyph">✳</span><span><strong>sentiment-classifier</strong><small>Demo model · v1.4.2</small></span></div><h3>Inference playground</h3><p>In a real system, your app would send input to a model API. Here, a tiny JavaScript function gives you a pretend prediction.</p><div class="endpoint-line"><span class="method-pill">POST</span><code>/api/v1/predict</code><span class="copy-hint">not a real endpoint</span></div></div>
+          <div class="playground-form"><label for="sample-input">INPUT TEXT</label><textarea id="sample-input" rows="3" placeholder="Type something like: I love how fast this app is!">I love how fast this app is!</textarea><div class="playground-actions"><span class="input-hint">Try a positive or negative sentence.</span><button class="secondary-button" id="predict-button" type="button">Run inference <span>→</span></button></div><div class="prediction-result" id="prediction-result" aria-live="polite"><span class="result-idle">◉</span><span><strong>Ready for input</strong><small>Your prediction will appear here.</small></span><span class="result-placeholder">—</span></div></div>
+        </article>
+        <footer class="page-footer"><span>MODEL<span class="footer-accent">OPS</span> LAB <b>·</b> BUILT FOR LEARNING</span><span>Frontend demo <b>v1.0.0</b></span></footer>
+      </section>
+
+      <section class="view-panel secondary-view" id="view-models">
+        <div class="page-heading"><div><div class="eyebrow">PLATFORM / MODEL REGISTRY</div><h1>Model registry</h1><p class="page-subtitle">A catalogue of trained models and their versions.</p></div><button class="primary-button" id="register-button" type="button"><span>＋</span> Register model</button></div>
+        <div class="notice-banner"><div class="notice-symbol">i</div><div><strong>Sample registry data.</strong><span>In a real MLOps platform, a registry stores model versions, metadata, metrics, and approval stages.</span></div></div>
+        <article class="panel table-panel"><div class="panel-heading"><div><h3>Registered models</h3><p>8 models · 3 promoted to production</p></div><span class="local-tag">MOCK DATA</span></div><div class="table-wrap"><table><thead><tr><th>MODEL</th><th>VERSION</th><th>FRAMEWORK</th><th>STAGE</th><th>UPDATED</th></tr></thead><tbody>
+          <tr><td><span class="table-model-icon purple-bg">✳</span><strong>churn-predictor</strong></td><td>v2.3.1</td><td>scikit-learn</td><td><span class="state-chip healthy">Production</span></td><td>2 hours ago</td></tr>
+          <tr><td><span class="table-model-icon blue-bg">⌁</span><strong>sentiment-classifier</strong></td><td>v1.4.2</td><td>PyTorch</td><td><span class="state-chip info">Staging</span></td><td>Yesterday</td></tr>
+          <tr><td><span class="table-model-icon amber-bg">◇</span><strong>fraud-detector</strong></td><td>v3.0.0</td><td>XGBoost</td><td><span class="state-chip healthy">Production</span></td><td>Dec 18, 2026</td></tr>
+          <tr><td><span class="table-model-icon green-bg">⌘</span><strong>product-ranker</strong></td><td>v0.9.8</td><td>TensorFlow</td><td><span class="state-chip neutral">Archived</span></td><td>Dec 15, 2026</td></tr>
+          <tr><td><span class="table-model-icon pink-bg">✣</span><strong>demand-forecast</strong></td><td>v1.1.0</td><td>Prophet</td><td><span class="state-chip healthy">Production</span></td><td>Dec 12, 2026</td></tr>
+        </tbody></table></div></article>
+        <div class="empty-note">This is a visual mock-up. No models are stored or trained by this website.</div>
+      </section>
+
+      <section class="view-panel secondary-view" id="view-deployments">
+        <div class="page-heading"><div><div class="eyebrow">PLATFORM / DEPLOYMENTS</div><h1>Deployments</h1><p class="page-subtitle">Track model releases, environments, and health.</p></div><button class="primary-button" id="deploy-button-secondary" type="button"><span>＋</span> New deployment</button></div>
+        <div class="notice-banner"><div class="notice-symbol">i</div><div><strong>These are not AWS deployments.</strong><span>Real deployments require compute, containers or serverless services, networking, and a model-serving application.</span></div></div>
+        <div class="deployment-cards">
+          <article class="panel deploy-detail"><div class="deploy-detail-top"><span class="deployment-symbol purple-bg">✳</span><span class="state-chip healthy"><i></i> Healthy</span></div><h3>churn-predictor-v2</h3><p>Production environment · us-east-1</p><div class="deploy-stats"><div><strong>99.98%</strong><small>Availability</small></div><div><strong>64 ms</strong><small>p95 latency</small></div><div><strong>8.2k</strong><small>Requests/day</small></div></div><div class="deploy-version">Image tag <code>churn:v2.3.1</code></div></article>
+          <article class="panel deploy-detail"><div class="deploy-detail-top"><span class="deployment-symbol blue-bg">⌁</span><span class="state-chip healthy"><i></i> Healthy</span></div><h3>sentiment-api-v1</h3><p>Staging environment · ap-south-1</p><div class="deploy-stats"><div><strong>99.9%</strong><small>Availability</small></div><div><strong>82 ms</strong><small>p95 latency</small></div><div><strong>2.1k</strong><small>Requests/day</small></div></div><div class="deploy-version">Image tag <code>sentiment:v1.4.2</code></div></article>
+          <article class="panel deploy-detail"><div class="deploy-detail-top"><span class="deployment-symbol amber-bg">◇</span><span class="state-chip warning"><i></i> Monitoring</span></div><h3>fraud-detector-v3</h3><p>Production environment · eu-west-1</p><div class="deploy-stats"><div><strong>99.7%</strong><small>Availability</small></div><div><strong>119 ms</strong><small>p95 latency</small></div><div><strong>4.5k</strong><small>Requests/day</small></div></div><div class="deploy-version">Image tag <code>fraud:v3.0.0</code></div></article>
+        </div>
+      </section>
+
+      <section class="view-panel secondary-view" id="view-experiments">
+        <div class="page-heading"><div><div class="eyebrow">PLATFORM / EXPERIMENTS</div><h1>Experiments</h1><p class="page-subtitle">Compare training runs and evaluation metrics.</p></div><button class="primary-button" id="experiment-button" type="button"><span>＋</span> New experiment</button></div>
+        <div class="notice-banner"><div class="notice-symbol">i</div><div><strong>Experiment tracking preview.</strong><span>Tools such as MLflow can log parameters, metrics, datasets, and model artifacts for real experiments.</span></div></div>
+        <article class="panel table-panel"><div class="panel-heading"><div><h3>Recent runs</h3><p>Compare candidate model training runs</p></div><span class="local-tag">MOCK DATA</span></div><div class="table-wrap"><table><thead><tr><th>RUN NAME</th><th>MODEL</th><th>ACCURACY</th><th>F1 SCORE</th><th>STATUS</th></tr></thead><tbody>
+          <tr><td><strong>exp-2026-12-20-03</strong></td><td>churn-predictor</td><td>94.8%</td><td>0.921</td><td><span class="state-chip healthy">Completed</span></td></tr>
+          <tr><td><strong>exp-2026-12-20-02</strong></td><td>churn-predictor</td><td>93.2%</td><td>0.904</td><td><span class="state-chip healthy">Completed</span></td></tr>
+          <tr><td><strong>exp-2026-12-19-08</strong></td><td>fraud-detector</td><td>97.1%</td><td>0.956</td><td><span class="state-chip healthy">Completed</span></td></tr>
+          <tr><td><strong>exp-2026-12-19-07</strong></td><td>sentiment-classifier</td><td>91.6%</td><td>0.887</td><td><span class="state-chip warning">Running</span></td></tr>
+        </tbody></table></div></article>
+        <div class="empty-note">A real experiment tracker would save these results to a database or artifact store.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
