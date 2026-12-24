@@ -1,6 +1,6 @@
 # ModelOps Lab — beginner website + AWS deployment exercise
 
-Hello, this is a beginner-friendly, static website built with plain HTML, CSS, and JavaScript. It looks like a small MLOps dashboard, but it is intentionally a **frontend-only simulation**. It does not train models, call an inference API, create AWS resources, or save data to a database.
+Hi, this is a beginner-friendly, static website built with plain HTML, CSS, and JavaScript. It looks like a small MLOps dashboard, but it is intentionally a **frontend-only simulation**. It does not train models, call an inference API, create AWS resources, or save data to a database.
 
 ## 1. Run it on your computer
 
